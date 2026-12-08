@@ -1,0 +1,31 @@
+var longestCommonPrefix = function(strs) {
+    if(strs.length === 0){
+        return ""}
+    let shortest=strs[0]
+    for(let i=0;i<strs.length;i++) {
+        if(shortest.length>strs[i].length) {
+            shortest=strs[i]
+        }
+    }
+    let x=true
+    let c=0
+    while(x) {
+        c = 0
+        for(let i=0;i<strs.length;i++) {
+            if(!strs[i].startsWith(shortest)) {
+                shortest=shortest.slice(0,shortest.length-1)
+                break
+            }
+            else {
+                c++
+            }
+        }
+        if(c === strs.length) {
+            x=false
+        }
+        if(shortest === "") {
+            return ""
+        }
+    }
+    return shortest
+};
